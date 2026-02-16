@@ -27,10 +27,6 @@ class ProfileInfoPage extends GetView<ProfileInfoController> {
               padding: EdgeInsets.only(bottom: 10),
               decoration: BoxDecoration(
                 color: theme.colorScheme.primary,
-                borderRadius: BorderRadius.only(
-                  bottomLeft: Radius.circular(25),
-                  bottomRight: Radius.circular(25),
-                ),
               ),
               child: CircleAvatar(
                 radius: 50,
