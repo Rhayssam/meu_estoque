@@ -9,57 +9,47 @@ class ProductAddPage extends GetView<ProductAddController> {
 
   @override
   Widget build(BuildContext context) {
-    return SafeArea(
-      child: Scaffold(
-        body: CustomScrollView(
-          slivers: [
-            CustomSliverAppBar.surface(
-              title: Text('Adicionar Produto'),
-              leading: AppBarBackButton(onPressed: Get.back),
-            ),
-            SliverPadding(
-              padding: EdgeInsetsGeometry.all(20),
-              sliver: SliverToBoxAdapter(
-                child: Text('Preencha todas as informações do produto que será cadastrado'),
+    return Scaffold(
+      body: CustomScrollView(
+        slivers: [
+          CustomSliverAppBar.primary(
+            title: Text('Adicionar Produto'),
+            leading: AppBarBackButton(onPressed: Get.back),
+          ),
+          SliverPadding(
+            padding: EdgeInsetsGeometry.all(20),
+            sliver: SliverToBoxAdapter(
+              child: Column(
+                spacing: 15,
+                children: [
+                  TextFormField(
+                    decoration: InputDecoration(
+                      label: Text('Nome do Produto'),
+                    ),
+                  ),
+                  TextFormField(
+                    decoration: InputDecoration(label: Text('Preço')),
+                  ),
+                  TextFormField(
+                    decoration: InputDecoration(
+                      label: Text('Descrição'),
+                    ),
+                  ),
+                  TextFormField(
+                    decoration: InputDecoration(
+                      label: Text('Código ou SKU'),
+                    ),
+                  ),
+                  TextFormField(
+                    decoration: InputDecoration(
+                      label: Text('Categoria'),
+                    ),
+                  ),
+                ],
               ),
             ),
-            SliverPadding(
-              padding: EdgeInsetsGeometry.symmetric(horizontal: 20),
-              sliver: SliverToBoxAdapter(
-                child: Divider(),
-              ),
-            ),
-            SliverPadding(
-              padding: EdgeInsetsGeometry.all(20),
-              sliver: SliverToBoxAdapter(
-                child: Column(
-                  spacing: 15,
-                  children: [
-                    Text(
-                      '1 - Informações Gerais',
-                      style: Theme.of(context).textTheme.titleLarge,
-                    ),
-                    TextFormField(
-                      decoration: InputDecoration(
-                        label: Text('Nome'),
-                      ),
-                    ),
-                    TextFormField(
-                      decoration: InputDecoration(
-                        label: Text('Categoria'),
-                      ),
-                    ),
-                    TextFormField(
-                      decoration: InputDecoration(
-                        label: Text('Descrição'),
-                      ),
-                    ),
-                  ],
-                ),
-              ),
-            ),
-          ],
-        ),
+          ),
+        ],
       ),
     );
   }
