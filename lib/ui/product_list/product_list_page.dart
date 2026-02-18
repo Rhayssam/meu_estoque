@@ -4,6 +4,7 @@ import 'package:meu_estoque/ui/core/widgets/app_bar/app_bar_back_button.dart';
 import 'package:meu_estoque/ui/core/widgets/app_bar/custom_sliver_app_bar.dart';
 import 'package:meu_estoque/ui/core/widgets/fab/animated_scroll_fab.dart';
 import 'package:meu_estoque/ui/product_list/viemodel/product_list_controller.dart';
+import 'package:meu_estoque/ui/product_list/widgets/empty_product_list_card.dart';
 import 'package:meu_estoque/ui/product_list/widgets/product_card.dart';
 
 class ProductListPage extends StatelessWidget {
@@ -32,25 +33,21 @@ class ProductListPage extends StatelessWidget {
             leading: AppBarBackButton(onPressed: Get.back),
           ),
           SliverPadding(
-            padding: EdgeInsetsGeometry.all(20),
+            padding: const EdgeInsets.all(20),
             sliver: SliverToBoxAdapter(
-              child: Text(
-                'Meus Produtos',
-                style: Theme.of(context).textTheme.titleLarge,
-              ),
+              child: EmptyProducListCard(theme: theme),
             ),
           ),
-
-          SliverPadding(
-            padding: const EdgeInsets.symmetric(horizontal: 20),
-            sliver: SliverList.separated(
-              itemCount: 5,
-              separatorBuilder: (_, _) => const SizedBox(height: 20),
-              itemBuilder: (context, index) {
-                return ProductCard();
-              },
-            ),
-          ),
+          // SliverPadding(
+          //   padding: const EdgeInsets.symmetric(horizontal: 20),
+          //   sliver: SliverList.separated(
+          //     itemCount: 7,
+          //     separatorBuilder: (_, _) => const SizedBox(height: 20),
+          //     itemBuilder: (context, index) {
+          //       return ProductCard();
+          //     },
+          //   ),
+          // ),
         ],
       ),
     );
