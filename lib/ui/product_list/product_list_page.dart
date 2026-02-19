@@ -38,6 +38,24 @@ class ProductListPage extends StatelessWidget {
               child: EmptyProducListCard(theme: theme),
             ),
           ),
+          SliverToBoxAdapter(
+            child: Container(
+              decoration: BoxDecoration(
+                color: theme.colorScheme.secondary,
+                borderRadius: BorderRadius.circular(15),
+                boxShadow: [
+                  BoxShadow(
+                    color: Colors.black12,
+                    offset: Offset(0, 2),
+                    blurRadius: 4,
+                  ),
+                ],
+              ),
+              child: ListTile(
+                title: Text('Action Exemplo'),
+              ),
+            ),
+          ),
           // SliverPadding(
           //   padding: const EdgeInsets.symmetric(horizontal: 20),
           //   sliver: SliverList.separated(
