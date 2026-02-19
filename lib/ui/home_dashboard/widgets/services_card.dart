@@ -34,7 +34,7 @@ class ServicesCard extends StatelessWidget {
                   ),
                 ],
                 color: theme.colorScheme.secondaryContainer,
-                borderRadius: BorderRadius.circular(14),
+                borderRadius: BorderRadius.circular(12),
               ),
               padding: const EdgeInsets.all(16),
               child: Icon(
