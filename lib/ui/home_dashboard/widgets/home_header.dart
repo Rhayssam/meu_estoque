@@ -52,7 +52,7 @@ class HomeHeader extends StatelessWidget {
                       offset: const Offset(0, 2),
                     ),
                   ],
-                  borderRadius: BorderRadius.circular(18),
+                  borderRadius: BorderRadius.circular(12),
                 ),
                 padding: EdgeInsets.all(6),
                 child: Builder(
@@ -70,19 +70,29 @@ class HomeHeader extends StatelessWidget {
             ],
           ),
           SearchBar(
-            // hintText: 'Pesquisar produto . . .',
             hintText: 'Pesquisar . . .',
-            backgroundColor: WidgetStatePropertyAll(theme.colorScheme.secondaryContainer),
+            backgroundColor: WidgetStatePropertyAll(
+              theme.colorScheme.secondaryContainer,
+            ),
+            shape: WidgetStatePropertyAll(
+              RoundedRectangleBorder(
+                borderRadius: BorderRadius.circular(12),
+              ),
+            ),
             onTapOutside: (event) => FocusManager.instance.primaryFocus?.unfocus(),
-            elevation: WidgetStatePropertyAll(1),
+            elevation: const WidgetStatePropertyAll(1),
             textStyle: WidgetStatePropertyAll(
-              theme.textTheme.titleMedium?.copyWith(color: theme.colorScheme.onPrimaryContainer),
+              theme.textTheme.titleMedium?.copyWith(
+                color: theme.colorScheme.onPrimaryContainer,
+              ),
             ),
             leading: Icon(
               Icons.search,
               color: theme.colorScheme.onPrimaryContainer,
             ),
-            padding: WidgetStatePropertyAll(EdgeInsets.all(10)),
+            padding: const WidgetStatePropertyAll(
+              EdgeInsets.all(10),
+            ),
           ),
 
           Row(
