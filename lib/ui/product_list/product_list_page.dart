@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import 'package:meu_estoque/ui/core/widgets/app_bar/app_bar_back_button.dart';
 import 'package:meu_estoque/ui/core/widgets/app_bar/custom_sliver_app_bar.dart';
+import 'package:meu_estoque/ui/core/widgets/buttons/custom_button.dart';
 import 'package:meu_estoque/ui/core/widgets/fab/animated_scroll_fab.dart';
 import 'package:meu_estoque/ui/product_list/viemodel/product_list_controller.dart';
 import 'package:meu_estoque/ui/product_list/widgets/empty_product_list_card.dart';
@@ -32,27 +33,40 @@ class ProductListPage extends StatelessWidget {
             title: Text('Produtos'),
             leading: AppBarBackButton(onPressed: Get.back),
           ),
-          SliverPadding(
-            padding: const EdgeInsets.all(20),
-            sliver: SliverToBoxAdapter(
-              child: EmptyProducListCard(theme: theme),
+          // SliverPadding(
+          //   padding: const EdgeInsets.all(20),
+          //   sliver: SliverToBoxAdapter(
+          //     child: EmptyProducListCard(theme: theme),
+          //   ),
+          // ),
+          SliverToBoxAdapter(
+            child: Column(
+              children: [
+                CustomButton.primary(
+                  onPressed: () {},
+                  label: Text('Todos os produtos'),
+                ),
+              ],
             ),
           ),
-          SliverToBoxAdapter(
-            child: Container(
-              decoration: BoxDecoration(
-                color: theme.colorScheme.secondary,
-                borderRadius: BorderRadius.circular(15),
-                boxShadow: [
-                  BoxShadow(
-                    color: Colors.black12,
-                    offset: Offset(0, 2),
-                    blurRadius: 4,
-                  ),
-                ],
-              ),
-              child: ListTile(
-                title: Text('Action Exemplo'),
+          SliverPadding(
+            padding: EdgeInsets.all(20),
+            sliver: SliverToBoxAdapter(
+              child: Container(
+                decoration: BoxDecoration(
+                  color: theme.colorScheme.secondary,
+                  borderRadius: BorderRadius.circular(15),
+                  boxShadow: [
+                    BoxShadow(
+                      color: Colors.black12,
+                      offset: Offset(0, 2),
+                      blurRadius: 4,
+                    ),
+                  ],
+                ),
+                child: ListTile(
+                  title: Text('Action Exemplo'),
+                ),
               ),
             ),
           ),
